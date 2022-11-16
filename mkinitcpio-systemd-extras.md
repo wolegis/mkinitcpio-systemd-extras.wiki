@@ -1,5 +1,3 @@
-# mkinitcpio-systemd-extras
-
 *mkinitcpio-systemd-extras* is a collection of install hooks for [mkinitcpio](https://wiki.archlinux.org/title/Mkinitcpio). With these install hooks it is possible to add extra functionality to [initramfs images](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) used during bootstrapping of a Linux system.
 
 Mind that *mkinitcpio* is a tool specific for Arch Linux and derived Linux distributions.
