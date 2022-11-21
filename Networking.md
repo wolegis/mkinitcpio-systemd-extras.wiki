@@ -1,4 +1,4 @@
-**sd-network** enables network connectivity during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process. This is achieved by starting the Systemd network manager `systemd-networkd`. The install hook `sd-network` takes care of providing the initramfs image with all required binaries, network drivers, configuration files and enabling the systemd service `systemd-networkd`.
+**sd-network** enables network connectivity during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process. This is achieved by starting the systemd network manager `systemd-networkd`. The install hook `sd-network` takes care of providing the initramfs image with all required binaries, network drivers, configuration files and enabling the systemd service `systemd-networkd`.
 
 # Configuration
 
