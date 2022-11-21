@@ -18,6 +18,6 @@ Consult the hook-specific pages for detailed descriptions of the hooks and all c
 
 [sd-network](Networking)
 
-[sd-resolve](Name-resolution)
+[sd-resolve](Name-Resolution)
 
 [sd-tinyssh](TinySSH-server)
