@@ -2,6 +2,8 @@
 
 Mind that *mkinitcpio* is a tool specific for Arch Linux and derived Linux distributions.
 
+As the name suggests the hooks require a systemd based initramfs. They will not work with a busybox based initramfs. See [mkinitcpio's](https://wiki.archlinux.org/title/Mkinitcpio) for details.
+
 # Installation
 
 *mkinitcpio-systemd-extras* is available as an AUR [package](https://aur.archlinux.org/packages/mkinitcpio-systemd-extras). [Download, build and install](https://wiki.archlinux.org/title/Arch_User_Repository#Installing_and_upgrading_packages) with `makepkg`and `pacman` as described in Arch Linux' Wiki. (Alternatively, you may use your preferred [AUR helper](https://wiki.archlinux.org/title/AUR_helpers).) With the installation itself nothing happens to your initramfs images. You have to configure `mkinitcpio` to take certain hooks into account. In some cases it may be necessary to provide supplemental information by means of additional settings in `/etc/mkinitcpio.conf`. See **Usage** below and the hook-specific pages for details.
@@ -14,8 +16,8 @@ In general, to equip your initramfs images with extra functionality you have to 
 
 Consult the hook-specific pages for detailed descriptions of the hooks and all configuration options.
 
-[sd-network](sd-network)
+[sd-network](Networking)
 
-[sd-resolve](sd-resolve)
+[sd-resolve](Name-resolution)
 
-[sd-tinyssh](sd-tinyssh)
+[sd-tinyssh](TinySSH-server)
