@@ -1,0 +1,41 @@
+**sd-tinyssh** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [TinySSH](https://tinyssh.org/) (a minimalistic SSH server). The install hook `sd-tinyssh` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `tinyssh@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate tinyssh process that handles one SSH session.
+
+There are two vital prerequisites that must be met:
+
+* [sd-network](Networking) from package *mkinitcpio-systemd-extras* must also be activated and configured in `/etc/mkinitcpio.conf`.
+
+* Package *tinyssh* must have been installed so that TinySSH's binaries can be copied into the initramfs.
+
+It has to be mentioned that tinyssh is a minimal SSH server. It therefore lacks several features that you may know from OpenSSH. See the [FAQ](https://tinyssh.org/faq.html) on TinySSH's web site. Notably TinySSH doesn't support keys of type RSA, DSA and ECDSA. You need to use keys of type ED25519.
+
+Like every SSH server TinySSH in the initramfs must be able to present a server key. This server key is either
+
+* copied from `/etc/tinyssh/sshkeydir/` if this directory exists. It must contain the public key (`ed25519.pk`) and the secret key (`.ed25519.sk`). Or
+
+* converted on-the-fly from the OpenSSH key `/etc/ssh/ssh_host_ed25519_key`. This requires that *python* has also been installed (which is the case with most systems).
+
+If none of these source keys exist the install hook `sd-tinyssh` aborts with an error.
+
+The hook also copies all ED25519 public keys of root (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as root.
+
+# Configuration
+
+Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
+
+By default you can log into the Linux system during the initramfs phase as root. You get a shell (busybox dash) and can perform interactive tasks. Two configuration settings can be used to customize this behaviour.
+
+**`SD_TINYSSH_COMMAND`**: This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, quotes and all kinds of special characters that are interpreted by the shell). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
+
+A good usage example is to set
+
+```bash
+SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query --watch"
+```
+
+This allows to unlock LUKS encrypted devices - but nothing more.
+
+**`SD_TINYSSH_SCRIPT`**: This variable defines the name of a file containing a shell script (a sequence of shell commands). This script is executed after login and before the user gets to the interactive shell. Set this variable somewhere in `/etc/mkinitcpio.conf`.
+
+For example the script file specified by `SD_TINYSSH_SCRIPT` may contain `systemd-tty-ask-password-agent --query --watch`. This allows to unlock LUKS encrypted devices (similar to the above example with `SD_TINYSSH_COMMAND`), but with `Ctrl-C` the user can escape to an interactive shell.
+
+`SD_TINYSSH_COMMAND` takes precedence over `SD_TINYSSH_SCRIPT`.
