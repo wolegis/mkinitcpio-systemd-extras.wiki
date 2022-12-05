@@ -34,7 +34,7 @@ SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query --watch"
 
 This allows to unlock LUKS encrypted devices - but nothing more.
 
-> Note: Due to the way how the command specified by `SD_TINYSSH_COMMAND` id passed to the tinyssh executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. Check the resulting command with
+> Note: Due to the way how the command specified by `SD_TINYSSH_COMMAND` is passed to the tinyssh executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. After having run `mkinitcpio` check the resulting command with
 
 ```bash
 zstdcat /boot/initramfs-linux.img | \
