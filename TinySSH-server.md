@@ -24,7 +24,7 @@ Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must 
 
 By default you can log into the Linux system during the initramfs phase as root. You get a shell (busybox dash) and can perform interactive tasks. Two configuration settings can be used to customize this behaviour.
 
-**`SD_TINYSSH_COMMAND`**: This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, quotes and all kinds of special characters that are interpreted by the shell). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
+**`SD_TINYSSH_COMMAND`**: This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
 
 A good usage example is to set
 
@@ -33,6 +33,13 @@ SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query --watch"
 ```
 
 This allows to unlock LUKS encrypted devices - but nothing more.
+
+> Note: Due to the way how the command specified by `SD_TINYSSH_COMMAND` id passed to the tinyssh executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. Check the resulting command with
+
+```bash
+zstdcat /boot/initramfs-linux.img | \
+    cpio --extract --to-stdout etc/systemd/system/tinyssh@.service.d/override.conf
+```
 
 **`SD_TINYSSH_SCRIPT`**: This variable defines the name of a file containing a shell script (a sequence of shell commands). This script is executed after login and before the user gets to the interactive shell. Set this variable somewhere in `/etc/mkinitcpio.conf`.
 
