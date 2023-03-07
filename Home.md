@@ -2,7 +2,7 @@
 
 Mind that *mkinitcpio* is a tool specific for Arch Linux and derived Linux distributions.
 
-As the name suggests the hooks require a systemd based initramfs. They will not work with a busybox based initramfs. See [mkinitcpio's](https://wiki.archlinux.org/title/Mkinitcpio) for details.
+As the name suggests the hooks require a systemd based initramfs. They will not work with a busybox based initramfs. See mkinitcpio's [documentation](https://wiki.archlinux.org/title/Mkinitcpio) for details.
 
 # Installation
 
