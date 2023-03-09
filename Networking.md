@@ -15,3 +15,5 @@ SD_NETWORK_CONFIG=/etc/systemd/network-initramfs
 ```
 
 in `/etc/mkinitcpio.conf`.
+
+Another use case for `SD_NETWORK_CONFIG` may be that network interfaces have different names during initramfs phase compared to the regular system.
