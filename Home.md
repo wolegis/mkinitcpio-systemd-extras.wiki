@@ -22,4 +22,6 @@ Consult the hook-specific pages for detailed descriptions of the hooks and all c
 
 [sd-tinyssh](TinySSH-server)
 
+[sd-dropbear](Dropbear-SSH-server)
+
 [sd-hold](Hold)
