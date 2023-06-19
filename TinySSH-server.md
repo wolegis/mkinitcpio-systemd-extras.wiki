@@ -18,6 +18,8 @@ If none of these source keys exist the install hook `sd-tinyssh` aborts with an 
 
 The hook also copies all ED25519 public keys of root (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as root.
 
+The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that's around 62KiB for the zstd compressed archive.
+
 # Configuration
 
 Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
