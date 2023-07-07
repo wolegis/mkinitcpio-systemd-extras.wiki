@@ -14,7 +14,7 @@ Like every SSH server Dropbear in the initramfs must be able to present a server
 
 If none of these source keys exists the install hook `sd-tinyssh` aborts with an error. Also mind that native Dropbear host keys and converted OpenSSH host keys will not be mixed.
 
-The hook also copies all public keys of root (i.e. `/root/.ssh/authorized_keys`) to the initramfs image. This allows to log in with ssh as root. Many (but not all) options of OpenSSH that can be specified in this file on a per-key basis are also respected by Dropbear. See the [man page](https://man.archlinux.org/man/dropbear.8) for all details. See Configuration below how a customized `authorized_keys` file can be copied into the initramfs archive.
+The hook also copies all public keys of *root* (i.e. `/root/.ssh/authorized_keys`) to the initramfs image. This allows to log in with ssh as *root*. Many (but not all) options of OpenSSH that can be specified in this file on a per-key basis are also respected by Dropbear. See the [man page](https://man.archlinux.org/man/dropbear.8) for all details. See Configuration below how a customized `authorized_keys` file can be copied into the initramfs archive.
 
 Password based login is disabled intentionally, i.e. you have to use a pair of private and public keys to authenticate.
 
@@ -26,13 +26,13 @@ Add `sd-dropbear` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must
 
 There are two options impacting the functionality of this hook:
 
-**`SD_DROPBEAR_AUTHORIZED_KEYS`**: By default the hook `sd-dropbear` copies `/root/.ssh/authorized_keys` into the initramfs. This file contains all public keys that can be used (in conjunction with the corresponding private keys) to authenticate and login as root. There may be cases (see below) where a customized version of this file is required for initramf.
+**`SD_DROPBEAR_AUTHORIZED_KEYS`**: By default the hook `sd-dropbear` copies `/root/.ssh/authorized_keys` into the initramfs. This file contains all public keys that can be used (in conjunction with the corresponding private keys) to authenticate and login as *root*. There may be cases (see below) where a customized version of this file is required for initramfs.
 
 So by setting the variable `SD_DROPBEAR_AUTHORIZED_KEYS` in `/etc/mkinitcpio.conf` you can specify an alternative version of `authorized_keys` to be copied into the initramfs and later to be used by Dropbear.
 
 See the [Dropbear man page](https://man.archlinux.org/man/dropbear.8#FILES) for possible options regarding `authorized_keys`.
 
-For example you may want to limit root to unlocking LUKS encrypted devices (instead of `sh` or any command provided by the SSH client) after having logged into the initramfs environment. To achieve this make a copy of root's `authorized_keys` and put `command="..."` in front of the entry used for authentication, i.e.:
+For example you may want to limit *root* to unlocking LUKS encrypted devices (instead of `sh` or any command provided by the SSH client) after having logged into the initramfs environment. To achieve this make a copy of root's `authorized_keys` and put `command="..."` in front of the entry used for authentication, i.e.:
 
 ```
 command="systemd-tty-ask-password-agent --query --watch" ssh-ed25519 AAAAC3Nza...
@@ -40,7 +40,7 @@ command="systemd-tty-ask-password-agent --query --watch" ssh-ed25519 AAAAC3Nza..
 
 Then specify `SD_DROPBEAR_AUTHORIZED_KEYS` somewhere in `/etc/mkinitcpio.conf` naming the modified copy.
 
-**`SD_DROPBEAR_COMMAND`**: This is an even more strict option to override the command to be executed after login. It applies to all users and all keys (and overrules any `command="..."` given for any key or any command provided by the SSH client). This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
+**`SD_DROPBEAR_COMMAND`**: This is an even stricter option to override the command to be executed after login. It applies to all users and all keys (and overrules any `command="..."` given for any key or any command provided by the SSH client). This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
 
 A good usage example is to set
 
@@ -57,6 +57,6 @@ This allows to unlock LUKS encrypted devices with no option to escape to an inte
 >     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
 > ```
 
-**`SD_TINYSSH_PORT`**: With this configuration parameter it is possible to change the port opened for Dropbear. Default is 22.
+**`SD_TINYSSH_PORT`**: With this configuration variable it is possible to change the port opened for Dropbear. Default is 22.
 
 This may be used to circumvent simple firewall rules, e.g. by using port 443 instead of 22.

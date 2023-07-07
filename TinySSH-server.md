@@ -16,7 +16,7 @@ Like every SSH server TinySSH in the initramfs must be able to present a server 
 
 If none of these source keys exists the install hook `sd-tinyssh` aborts with an error.
 
-The hook also copies all ED25519 public keys of root (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as root. (The source keys file is configurable as of version 0.5. See below.)
+The hook also copies all ED25519 public keys of *root* (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as *root*. (The source keys file is configurable as of version 0.5. See below.)
 
 The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that's around 62KiB for the zstd compressed archive.
 
@@ -24,9 +24,9 @@ The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that
 
 Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
 
-By default you can log into the Linux system during the initramfs phase as root. You get a shell (busybox dash) and can perform interactive tasks. Two configuration settings can be used to customize this behaviour.
+There are four configuration settings:
 
-**`SD_TINYSSH_COMMAND`**: This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
+**`SD_TINYSSH_COMMAND`**: With the hook `sd-tinyssh` you can log into the Linux system during the initramfs phase as *root*. By default you get a shell (busybox dash) and can perform interactive tasks. This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
 
 A good usage example is to set
 
@@ -43,14 +43,14 @@ This allows to unlock LUKS encrypted devices - but nothing more.
 >     cpio --extract --to-stdout etc/systemd/system/tinyssh@.service.d/override.conf
 > ```
 
-**`SD_TINYSSH_SCRIPT`**: This variable defines the name of a file containing a shell script (a sequence of shell commands). This script is executed after login and before the user gets to the interactive shell. Set this variable somewhere in `/etc/mkinitcpio.conf`.
+**`SD_TINYSSH_SCRIPT`**: This variable is somewhat similar to `SD_TINYSSH_COMMAND`. It defines the name of a file containing a shell script (a sequence of shell commands). This script is executed after login and before the user gets to the interactive shell. Set this variable somewhere in `/etc/mkinitcpio.conf`.
 
 For example the script file specified by `SD_TINYSSH_SCRIPT` may contain `systemd-tty-ask-password-agent --query --watch`. This allows to unlock LUKS encrypted devices (similar to the above example with `SD_TINYSSH_COMMAND`), but with `Ctrl-C` the user can escape to an interactive shell.
 
 `SD_TINYSSH_COMMAND` takes precedence over `SD_TINYSSH_SCRIPT`.
 
-**`SD_TINYSSH_PORT`**: With this configuration parameter it is possible to change the port opened for TinySSH. Default is 22.
+**`SD_TINYSSH_PORT`**: With this configuration variable it is possible to change the port opened for TinySSH. Default is 22.
 
 This may be used to circumvent simple firewall rules, e.g. by using port 443 instead of 22.
 
-**`SD_TINYSSH_AUTHORIZED_KEYS`**: Set this configuration parameter to specify some other source of the keys file `authorized_keys` used for *root* in the initramfs.
+**`SD_TINYSSH_AUTHORIZED_KEYS`**: Set this configuration variable to specify some other source of the keys file `authorized_keys` used for *root* in the initramfs.
