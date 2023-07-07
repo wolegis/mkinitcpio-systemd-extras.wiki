@@ -1,4 +1,4 @@
-**sd-dropbear** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) (a relatively small SSH server). The install hook `sd-dropbear` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `dropbear@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate dropbear process that handles one SSH session.
+**sd-dropbear** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) (a relatively small SSH server). The install hook `sd-dropbear` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `dropbear@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate dropbear process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
 
 There are two vital prerequisites that must be met:
 
@@ -12,7 +12,7 @@ Like every SSH server Dropbear in the initramfs must be able to present a server
 
 * converted on-the-fly from the OpenSSH host keys `/etc/ssh/ssh_host_rsa_key`, `/etc/ssh/ssh_host_ecdsa_key`, `/etc/ssh/ssh_host_ed25519_key`.
 
-If none of these source keys exist the install hook `sd-tinyssh` aborts with an error. Also mind that native Dropbear host keys and converted OpenSSH host keys will not be mixed.
+If none of these source keys exists the install hook `sd-tinyssh` aborts with an error. Also mind that native Dropbear host keys and converted OpenSSH host keys will not be mixed.
 
 The hook also copies all public keys of root (i.e. `/root/.ssh/authorized_keys`) to the initramfs image. This allows to log in with ssh as root. Many (but not all) options of OpenSSH that can be specified in this file on a per-key basis are also respected by Dropbear. See the [man page](https://man.archlinux.org/man/dropbear.8) for all details. See Configuration below how a customized `authorized_keys` file can be copied into the initramfs archive.
 
@@ -51,8 +51,12 @@ SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent --query --watch"
 This allows to unlock LUKS encrypted devices with no option to escape to an interactive shell.
 
 > Note: Due to the way how the command specified by `SD_DROPBEAR_COMMAND` is passed to the dropbear executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. After having run `mkinitcpio` check the resulting command with
+> 
+> ```bash
+> zstdcat /boot/initramfs-linux.img | \
+>     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
+> ```
 
-```bash
-zstdcat /boot/initramfs-linux.img | \
-    cpio --extract --to-stdout etc/systemd/system/dropbear@.service
-```
+**`SD_TINYSSH_PORT`**: With this configuration parameter it is possible to change the port opened for Dropbear. Default is 22.
+
+This may be used to circumvent simple firewall rules, e.g. by using port 443 instead of 22.

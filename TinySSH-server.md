@@ -1,4 +1,4 @@
-**sd-tinyssh** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [TinySSH](https://tinyssh.org/) (a minimalistic SSH server). The install hook `sd-tinyssh` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `tinyssh@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate tinyssh process that handles one SSH session.
+**sd-tinyssh** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [TinySSH](https://tinyssh.org/) (a minimalistic SSH server). The install hook `sd-tinyssh` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `tinyssh@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate tinyssh process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
 
 There are two vital prerequisites that must be met:
 
@@ -14,9 +14,9 @@ Like every SSH server TinySSH in the initramfs must be able to present a server 
 
 * converted on-the-fly from the OpenSSH key `/etc/ssh/ssh_host_ed25519_key`. This requires that *python* has also been installed (which is the case with most systems).
 
-If none of these source keys exist the install hook `sd-tinyssh` aborts with an error.
+If none of these source keys exists the install hook `sd-tinyssh` aborts with an error.
 
-The hook also copies all ED25519 public keys of root (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as root.
+The hook also copies all ED25519 public keys of root (from `/root/.ssh/authorized_keys`) to the initramfs image (and ensures that at least one ED25519 public key exists). This allows to log in with ssh as root. (The source keys file is configurable as of version 0.5. See below.)
 
 The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that's around 62KiB for the zstd compressed archive.
 
@@ -37,14 +37,20 @@ SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query --watch"
 This allows to unlock LUKS encrypted devices - but nothing more.
 
 > Note: Due to the way how the command specified by `SD_TINYSSH_COMMAND` is passed to the tinyssh executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. After having run `mkinitcpio` check the resulting command with
-
-```bash
-zstdcat /boot/initramfs-linux.img | \
-    cpio --extract --to-stdout etc/systemd/system/tinyssh@.service.d/override.conf
-```
+>
+> ```bash
+> zstdcat /boot/initramfs-linux.img | \
+>     cpio --extract --to-stdout etc/systemd/system/tinyssh@.service.d/override.conf
+> ```
 
 **`SD_TINYSSH_SCRIPT`**: This variable defines the name of a file containing a shell script (a sequence of shell commands). This script is executed after login and before the user gets to the interactive shell. Set this variable somewhere in `/etc/mkinitcpio.conf`.
 
 For example the script file specified by `SD_TINYSSH_SCRIPT` may contain `systemd-tty-ask-password-agent --query --watch`. This allows to unlock LUKS encrypted devices (similar to the above example with `SD_TINYSSH_COMMAND`), but with `Ctrl-C` the user can escape to an interactive shell.
 
 `SD_TINYSSH_COMMAND` takes precedence over `SD_TINYSSH_SCRIPT`.
+
+**`SD_TINYSSH_PORT`**: With this configuration parameter it is possible to change the port opened for TinySSH. Default is 22.
+
+This may be used to circumvent simple firewall rules, e.g. by using port 443 instead of 22.
+
+**`SD_TINYSSH_AUTHORIZED_KEYS`**: Set this configuration parameter to specify some other source of the keys file `authorized_keys` used for *root* in the initramfs.
