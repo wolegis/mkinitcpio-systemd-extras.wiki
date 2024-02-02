@@ -1,4 +1,4 @@
-**sd-dropbear** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) (a relatively small SSH server). The install hook `sd-dropbear` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `dropbear@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate dropbear process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
+**sd-dropbear** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) (a relatively small SSH server). The install hook `sd-dropbear` takes care of providing the initramfs image with all  binaries and configuration files required by dropbear and enabling the systemd socket unit `dropbear@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate dropbear process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
 
 There are two vital prerequisites that must be met:
 
@@ -24,7 +24,7 @@ The hook `sd-dropbear` enlarges the initramfs image by approximately 340KiB, tha
 
 Add `sd-dropbear` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
 
-There are two options impacting the functionality of this hook:
+There are three options affecting the behavior of the install hook or the Dropbear SSH server:
 
 **`SD_DROPBEAR_AUTHORIZED_KEYS`**: By default the hook `sd-dropbear` copies `/root/.ssh/authorized_keys` into the initramfs. This file contains all public keys that can be used (in conjunction with the corresponding private keys) to authenticate and login as *root*. There may be cases (see below) where a customized version of this file is required for initramfs.
 

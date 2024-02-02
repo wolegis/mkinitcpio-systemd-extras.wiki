@@ -1,4 +1,4 @@
-**sd-tinyssh** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [TinySSH](https://tinyssh.org/) (a minimalistic SSH server). The install hook `sd-tinyssh` takes care of providing the initramfs image with all required binaries and configuration files and enabling the systemd socket unit `tinyssh@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate tinyssh process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
+**sd-tinyssh** enables SSH access during the [initramfs phase](https://wiki.archlinux.org/title/Arch_boot_process#initramfs) of the Linux boot process by means of [TinySSH](https://tinyssh.org/) (a minimalistic SSH server). The install hook `sd-tinyssh` takes care of providing the initramfs image with all binaries and configuration files required by TinySSH and enabling the systemd socket unit `tinyssh@22.socket`. As a consequence during initramfs phase systemd opens TCP port 22. Every incoming connection request triggers a separate TinySSH process that handles one SSH session. (The port is configurable as of version 0.5. See below.)
 
 There are two vital prerequisites that must be met:
 
@@ -6,7 +6,7 @@ There are two vital prerequisites that must be met:
 
 * Package *tinyssh* must have been installed so that TinySSH's binaries can be copied into the initramfs.
 
-It has to be mentioned that tinyssh is a minimal SSH server. It therefore lacks several features that you may know from OpenSSH. See the [FAQ](https://tinyssh.org/faq.html) on TinySSH's web site. Notably TinySSH doesn't support keys of type RSA, DSA and ECDSA. You need to use keys of type ED25519.
+It has to be mentioned that TinySSH is a minimal SSH server. It therefore lacks several features that you may know from OpenSSH. See the [FAQ](https://tinyssh.org/faq.html) on TinySSH's web site. Notably TinySSH doesn't support keys of type RSA, DSA and ECDSA. You need to use keys of type ED25519.
 
 Like every SSH server TinySSH in the initramfs must be able to present a server key. This server key is either
 
