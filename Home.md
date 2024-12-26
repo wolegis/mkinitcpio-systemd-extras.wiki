@@ -24,4 +24,8 @@ Consult the hook-specific pages for detailed descriptions of the hooks and all c
 
 [sd-dropbear](Dropbear-SSH-server)
 
+[sd-clevis](Clevis)
+
+[sd-retarder](Retarder)
+
 [sd-hold](Hold)
