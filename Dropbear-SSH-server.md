@@ -50,7 +50,8 @@ SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent --query --watch"
 
 This allows to unlock LUKS encrypted devices with no option to escape to an interactive shell.
 
-> Note: Due to the way how the command specified by `SD_DROPBEAR_COMMAND` is passed to the dropbear executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. After having run `mkinitcpio` check the resulting command with
+> [!NOTE]
+> Due to the way how the command specified by `SD_DROPBEAR_COMMAND` is passed to the dropbear executable usage of single quotes is highly problematic. It's best to avoid single quotes all together - unless you know exactly what you are doing. Refer to systemd's documentation regarding [command line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines) and [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting) for all the details. After having run `mkinitcpio` check the resulting command with
 > 
 > ```bash
 > zstdcat /boot/initramfs-linux.img | \
