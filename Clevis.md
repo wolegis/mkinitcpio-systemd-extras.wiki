@@ -4,10 +4,12 @@ of the Linux boot process by means of
 [Clevis](https://github.com/latchset/clevis).  It is prepared to perform key
 retrieval either with the help of
 [TPM2](https://wiki.archlinux.org/title/Trusted_Platform_Module) or with the
-help of one or more [Tang](https://github.com/latchset/tang) server(s).  The
-install hook *sd-clevis* takes care of providing the initramfs image with all
-binaries and scripts required by Clevis to decrypt LUKS volumes. (But see
-*Prerequisistes* below.)
+help of one or more [Tang](https://github.com/latchset/tang) server(s).  By
+means of [Shamir Secret Sharing
+(SSS)](https://github.com/latchset/clevis#pin-shamir-secret-sharing) it is also
+possible to combine TPM2 and Tang.  The install hook *sd-clevis* takes care of
+providing the initramfs image with all binaries and scripts required by Clevis
+to decrypt LUKS volumes. (But see *Prerequisistes* below.)
 
 The LUKS encrypted volumes of your system need to be prepared with (and for)
 Clevis ([binding](https://wiki.archlinux.org/title/Clevis#Bind_a_LUKS_volume)
