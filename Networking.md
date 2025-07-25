@@ -53,7 +53,7 @@ This has the unpleasant consequence, that in many cases network configuration fi
     The latter can be determined with
 
     ```
-    udevadm info --query=property --property=ID_PATH sys-subsystem-net-devices-<nic-name>.device
+    udevadm info --query=property --property=ID_PATH /sys/class/net/<nic-name>
     ```
 
     where `<nic-name>` is the network interface name as reported by `ip link`.
