@@ -20,6 +20,9 @@ Password based login is disabled intentionally, i.e. you have to use a pair of p
 
 The hook `sd-dropbear` enlarges the initramfs image by approximately 340KiB, that's around 185KiB for the zstd compressed archive.
 
+> [!CAUTION]
+> With systemd by default you have 90 seconds to unlock the device containing your root filesystem. After that systemd will give up waiting for this device and enter some emergency mode. You are then effectively locked out! To avoid this painful situation define the kernel parameter `rootflags=x-systemd.device-timeout=0` in the configuration of your boot loader. With this setting systemd will wait forever.
+
 # Configuration
 
 Add `sd-dropbear` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.

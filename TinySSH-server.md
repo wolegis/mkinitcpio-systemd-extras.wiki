@@ -20,6 +20,9 @@ The hook also copies all ED25519 public keys of *root* (from `/root/.ssh/authori
 
 The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that's around 62KiB for the zstd compressed archive.
 
+> [!CAUTION]
+> With systemd by default you have 90 seconds to unlock the device containing your root filesystem. After that systemd will give up waiting for this device and enter some emergency mode. You are then effectively locked out! To avoid this painful situation define the kernel parameter `rootflags=x-systemd.device-timeout=0` in the configuration of your boot loader. With this setting systemd will wait forever.
+
 # Configuration
 
 Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
