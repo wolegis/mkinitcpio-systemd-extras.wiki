@@ -38,7 +38,7 @@ See the [Dropbear man page](https://man.archlinux.org/man/dropbear.8#FILES) for 
 For example you may want to limit *root* to unlocking LUKS encrypted devices (instead of `sh` or any command provided by the SSH client) after having logged into the initramfs environment. To achieve this make a copy of root's `authorized_keys` and put `command="..."` in front of the entry used for authentication, i.e.:
 
 ```
-command="systemd-tty-ask-password-agent --query --watch" ssh-ed25519 AAAAC3Nza...
+command="systemd-tty-ask-password-agent" ssh-ed25519 AAAAC3Nza...
 ```
 
 Then specify `SD_DROPBEAR_AUTHORIZED_KEYS` somewhere in `/etc/mkinitcpio.conf` naming the modified copy.
@@ -48,7 +48,7 @@ Then specify `SD_DROPBEAR_AUTHORIZED_KEYS` somewhere in `/etc/mkinitcpio.conf` n
 A good usage example is to set
 
 ```bash
-SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent --query --watch"
+SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent"
 ```
 
 This allows to unlock LUKS encrypted devices with no option to escape to an interactive shell.
