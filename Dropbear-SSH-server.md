@@ -61,6 +61,6 @@ This allows to unlock LUKS encrypted devices with no option to escape to an inte
 >     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
 > ```
 
-**`SD_TINYSSH_PORT`**: With this configuration variable it is possible to change the port opened for Dropbear. Default is 22.
+**`SD_DROPBEAR_PORT`**: With this configuration variable it is possible to change the port opened for Dropbear. Default is 22.
 
 This may be used to circumvent simple firewall rules, e.g. by using port 443 instead of 22.
