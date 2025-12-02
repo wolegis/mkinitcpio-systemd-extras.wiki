@@ -27,7 +27,7 @@ The hook `sd-dropbear` enlarges the initramfs image by approximately 340KiB, tha
 
 Add `sd-dropbear` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
 
-There are three options affecting the behavior of the install hook or the Dropbear SSH server:
+There are three configuration variables affecting the behavior of the install hook or the Dropbear SSH server. These can be specified somewhere in `/etc/mkinitcpio.conf` (or in some file in `/etc/mkinitcpio.conf.d`):
 
 **`SD_DROPBEAR_AUTHORIZED_KEYS`**: By default the hook `sd-dropbear` copies `/root/.ssh/authorized_keys` into the initramfs. This file contains all public keys that can be used (in conjunction with the corresponding private keys) to authenticate and login as *root*. There may be cases (see below) where a customized version of this file is required for initramfs.
 

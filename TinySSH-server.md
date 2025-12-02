@@ -27,7 +27,7 @@ The hook `sd-tinyssh` enlarges the initramfs image by approximately 110KiB, that
 
 Add `sd-tinyssh` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
 
-There are four configuration settings:
+There are four configuration variables affecting the behavior of the install hook or the TinySSH server. These can be specified somewhere in `/etc/mkinitcpio.conf` (or in some file in `/etc/mkinitcpio.conf.d`):
 
 **`SD_TINYSSH_COMMAND`**: With the hook `sd-tinyssh` you can log into the Linux system during the initramfs phase as *root*. By default you get a shell (busybox dash) and can perform interactive tasks. This variable defines a shell command that is used as argument of `sh -c` (i.e. it may contain blanks, double quotes and all kinds of special characters that are interpreted by the shell (See note below!)). The resulting command is executed instead of `sh` after login. Set this variable somewhere in `/etc/mkinitcpio.conf`. The SSH session terminates as soon as this command terminates.
 
