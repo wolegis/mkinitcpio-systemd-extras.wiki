@@ -12,7 +12,7 @@ Like every SSH server Dropbear in the initramfs must be able to present a server
 
 * converted on-the-fly from the OpenSSH host keys `/etc/ssh/ssh_host_rsa_key`, `/etc/ssh/ssh_host_ecdsa_key`, `/etc/ssh/ssh_host_ed25519_key`.
 
-If none of these source keys exists the install hook `sd-tinyssh` aborts with an error. Also mind that native Dropbear host keys and converted OpenSSH host keys will not be mixed.
+If none of these source keys exists the install hook `sd-dropbear` aborts with an error. Also mind that native Dropbear host keys and converted OpenSSH host keys will not be mixed.
 
 The hook also copies all public keys of *root* (i.e. `/root/.ssh/authorized_keys`) to the initramfs image. This allows to log in with ssh as *root*. Many (but not all) options of OpenSSH that can be specified in this file on a per-key basis are also respected by Dropbear. See the [man page](https://man.archlinux.org/man/dropbear.8) for all details. See Configuration below how a customized `authorized_keys` file can be copied into the initramfs archive.
 
