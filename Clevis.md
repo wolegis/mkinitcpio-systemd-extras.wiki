@@ -49,7 +49,8 @@ configuration.
     required. *sd-clevis* will issue a warning when it is not present
     indicating that key retrieval with Tang will not work.
 
-  * the install-hook [sd-network](../Networking) must have been configured in
+  * the install-hook [sd-network](../Networking) (and probably also
+    [sd-resolve](../Name-Resolution)) must have been configured in
     `/etc/mkinitcpio.conf`.
 
   * at least one Tang server must be reachable from your system.
