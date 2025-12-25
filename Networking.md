@@ -4,9 +4,9 @@
 
 Add `sd-network` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `autodetect` and after `systemd`. Apart from that the concrete position is irrelevant.
 
-By default the configuration of `systemd-networkd` is copied unaltered into the initramfs image, i.e. the directory `/etc/systemd/network` and everything below. Usually this setup is desired. But see *Predictable Network Interface Names* below.
+By default the network configuration files in and below `/etc/systemd/network` are copied unaltered into the initramfs image.  Usually this setup is desired.  But see *Predictable Network Interface Names* below.
 
-Under certain circumstances it may be necessary to use some other configuration of `systemd-networkd` during the initramfs phase compared to the configuration during normal operation. There are two additional settings to alter the `systemd-networkd` configuration for the initramfs phase:
+Under certain circumstances it may be necessary to use some other network configuration during the initramfs phase compared to the configuration during normal operation. There are two additional settings to change what is actually copied into the initramfs image:
 
 *   **`SD_NETWORK_EXCLUDES`**: This is a bash array to specify filenames and [globs](https://man7.org/linux/man-pages/man7/glob.7.html) (e.g. `"wg*"`) that will be excludes when copying configuration files in and below `/etc/systemd/network` to the initramfs image.
 
@@ -18,7 +18,7 @@ Under certain circumstances it may be necessary to use some other configuration 
 
     This assumes that the configuration of the wireguard tunnel has been stored in files with names beginning with `wg`. `SD_NETWORK_EXCLUDES` is a bash array so the parentheses are required. Entries have to be separated by blanks. Put all globs in quotes to prevent them from being expanded too early. Otherwise you may experience undesired behavior.
 
-*   **`SD_NETWORK_CONFIG`**: With this setting in your `/etc/mkinitcpio.conf` you can specify an alternative source directory where the configuration for `systemd-networkd` is copied from, e.g.:
+*   **`SD_NETWORK_CONFIG`**: With this setting in your `/etc/mkinitcpio.conf` you can specify an alternative source directory where the network configuration is copied from, e.g.:
 
     ```bash
     SD_NETWORK_CONFIG=/etc/systemd/network-initramfs
@@ -27,6 +27,10 @@ Under certain circumstances it may be necessary to use some other configuration 
     Mind that using `SD_NETWORK_CONFIG` poses a risk that you must be aware of: Usually the configuration in `$SD_NETWORK_CONFIG` is in some way derived from the configuration in `/etc/systemd/network`. When later something has to be changed in `/etc/systemd/network` you may forget about applying this change also to the configuration in `$SD_NETWORK_CONFIG`. This may (or may not) render your system inaccessible after the next reboot!
 
 Both options can be combined (although this rarely makes sense).
+
+Configuration for `systemd-networkd` itself (to be found in `/etc/systemd/networkd.conf` and below `/etc/systemd/networkd.conf.d`) is currently NOT copied into the initramfs image. In case you have some non-default setup and want these files to be copied, set variable `SD_NETWORKD_CONFIG` (mind the extra `D`) somewhere in `/etc/mkinitcpio.conf`. Specify the full path of the configuration file. This can be `/etc/systemd/networkd.conf` or some other file with a configuration exclusively for the initramfs phase. Drop-ins in `${SD_NETWORKD_CONFIG}.d` are automatically taken care of.
+
+Mind that in the near future (as of 2025-12-25) this behaviour will change, i.e. `/etc/systemd/networkd.conf` will be copied when `SD_NETWORKD_CONFIG` is not set.
 
 # Predictable Network Interface Names
 
