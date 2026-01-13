@@ -12,7 +12,3 @@ Mind that some access to the preliminary linux system during the initramfs phase
 # Configuration
 
 Add `sd-hold` to the array `HOOKS` in `/etc/mkinitcpio.conf`. The entry must be positioned somewhere after (right of) `systemd`. Apart from that the concrete position is irrelevant. No further configuration is required.
-
-# Technical background
-
-The blocking is achieved by preventing systemd from reaching target *sysinit*. Technically, a forking 'service' is started that creates the file `/etc/hold` and then waits until this file has been deleted by some other means. The service then terminates and is regarded as *active* by systemd. Since the activation of the mkinitcpio hook *sd-hold* includes a *required-by* relation between the hold service and target *sysinit* the latter can only be reached when the hold service becomes *active*, i.e. has terminated.
