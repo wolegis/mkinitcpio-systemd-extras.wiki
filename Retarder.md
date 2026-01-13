@@ -1,14 +1,21 @@
-**sd-retarder** extends the initramfs phase of the Linux boot process to a
-configurable amount of time (default 20s). In case a SSH connection is
-established during this time (enabled by other install hooks like
-[sd-tinyssh](TinySSH-server) and [sd-network](Networking)) the initramfs phase
-is extended even longer until the last SSH connection has been terminated.
+**sd-retarder** extends (retards) the initramfs phase of the Linux boot process
+until one of the following two conditions is met:
+
+*   a SSH session has been terminated and no other SSH session is still active
+    or
+
+*   after a configurable amount of time (default 20sec) after system start no
+    active SSH session is detected. (See below for details.)
 
 This way *sd-retarder* allows to access the preliminary Linux system during
-iniramfs phase (while still being able to completely boot up to the final
-operating environment without user intervention). This can be used to perform
-all kinds of actions that require filesystems not being mounted yet, e.g.
-backup, restore, merging of snapshots, etc.
+iniramfs phase, while still being able to boot up to the final operating
+environment without user intervention. This can be used to perform all kinds of
+actions that require filesystems not being mounted yet, e.g. backup, restore,
+merging of snapshots, etc.
+
+Use other install hooks like [sd-tinyssh](TinySSH-server),
+[sd-dropbear](Dropbear-SSH-server) and [sd-network](Networking) to be able to
+access the initramfs environment via SSH.
 
 > [!NOTE]
 > *sd-retarder* is NOT required if the purpose of a SSH connection during
@@ -25,12 +32,17 @@ concrete position is irrelevant.
 There are two additional configuration parameters that can be specified
 somewhere in `/etc/mkinitcpio.conf`:
 
-*   **`SD_RETARD_SECONDS`**: Number of seconds systemd remains in the initramfs
-    phase. (Default 20)
+*   **`SD_RETARD_SECONDS`**: Number of seconds (default 20) after system
+    start when the retarder checks for active SSH sessions. In case no active
+    SSH sessions are detected the boot process continues. The special value
+    `infinity` disables this timeout condition, i.e. the boot process continues
+    only when a SSH session has been terminated and no other SSH session is
+    still active.
 
 *   **`SD_RETARD_SSH_SERVICE`**: The name of the SSH service that should be
     checked for active SSH connections. Either `tinyssh` (default) or
     `dropbear`. Other values are tolerated, but keep in mind that the retarder
-    checks for services spawned by means of a corresponding socket unit, i.e.
-    services of the form `$SD_RETARD_SSH_SERVICE@*.service`. If this sounds
-    like gobbledegook for you, you better stick with `tinyssh` or `dropbear`.
+    checks for SSH services spawned by means of a corresponding socket unit.
+    I.e. each SSH session must be represented by a services of the form
+    `$SD_RETARD_SSH_SERVICE@*.service`. If this sounds like gobbledegook for
+    you, you better stick with `tinyssh` or `dropbear`.
