@@ -167,22 +167,21 @@ hook or the Dropbear SSH server. These can be specified somewhere in
     This allows to unlock LUKS encrypted devices with no option to escape to an
     interactive shell.
 
-    > [!NOTE]
-    > Due to the way how the command specified by `SD_DROPBEAR_COMMAND` is
-    > passed to the dropbear executable usage of single quotes is highly
-    > problematic. It's best to avoid single quotes all together - unless you
-    > know exactly what you are doing. Refer to systemd's documentation
-    > regarding [command
-    > line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines)
-    > and
-    > [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting)
-    > for all the details. After having run `mkinitcpio` check the resulting
-    > command with
-    > 
-    > ```bash
-    > zstdcat /boot/initramfs-linux.img | \
-    >     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
-    > ```
+> [!NOTE]
+> Due to the way how the command specified by `SD_DROPBEAR_COMMAND` is passed
+> to the dropbear executable usage of single quotes is highly problematic. It's
+> best to avoid single quotes all together - unless you know exactly what you
+> are doing. Refer to systemd's documentation regarding [command
+> line](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines)
+> and
+> [quoting](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#Quoting)
+> for all the details. After having run `mkinitcpio` check the resulting
+> command with
+> 
+> ```bash
+> zstdcat /boot/initramfs-linux.img | \
+>     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
+> ```
 
 *   **`SD_DROPBEAR_KEYDIR`**: Specifies a directory with server keys in
     Dropbear's native format (`dropbear_{dss,rsa,ecdsa,ed25519}_host_key`) to
