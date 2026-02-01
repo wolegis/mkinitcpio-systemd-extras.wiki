@@ -87,7 +87,7 @@ Depending on whether you connect to your server during initramfs phase (e.g. to
 unlock your encrypted root partition) or during regular operation the server
 will present different server keys - and your SSH client will complain.
 
-The best solution to deal with that is to configure separate `Host` sections in
+One possible solution to deal with that is to configure separate `Host` sections in
 your `$HOME/.ssh/config`, e.g.:
 
 ```
