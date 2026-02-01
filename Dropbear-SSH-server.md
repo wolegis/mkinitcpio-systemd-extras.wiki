@@ -61,7 +61,7 @@ that's around 185KiB for the zstd compressed archive.
 
 # Server keys and security considerations
 
-`sd-dropbear` produces a warning as long as variable `SD_TINYSSH_KEYDIR` has
+`sd-dropbear` produces a warning as long as variable `SD_DROPBEAR_KEYDIR` has
 not been set.
 
 > Reusing the host keys from the regular operating environment poses a security risk.
@@ -184,7 +184,7 @@ hook or the Dropbear SSH server. These can be specified somewhere in
     >     cpio --extract --to-stdout etc/systemd/system/dropbear@.service
     > ```
 
-*   **`SD_TINYSSH_KEYDIR`**: Specifies a directory with server keys in
+*   **`SD_DROPBEAR_KEYDIR`**: Specifies a directory with server keys in
     Dropbear's native format (`dropbear_{dss,rsa,ecdsa,ed25519}_host_key`) to
     be copied into initramfs instead of `/etc/dropbear`. The intention is to
     use a different server key for the initramfs phase for security reasons.
