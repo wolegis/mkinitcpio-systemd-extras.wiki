@@ -273,7 +273,7 @@ hook or the Dropbear SSH server. These can be specified somewhere in
     for authentication, i.e.:
 
     ```
-    command="systemd-tty-ask-password-agent" ssh-ed25519 AAAAC3Nza...
+    command="systemd-tty-ask-password-agent --query" ssh-ed25519 AAAAC3Nza...
     ```
 
     Then specify `SD_DROPBEAR_AUTHORIZED_KEYS` somewhere in
@@ -292,7 +292,7 @@ hook or the Dropbear SSH server. These can be specified somewhere in
     A good usage example is to set
 
     ```bash
-    SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent"
+    SD_DROPBEAR_COMMAND="systemd-tty-ask-password-agent --query"
     ```
 
     This allows to unlock LUKS encrypted devices with no option to escape to an
