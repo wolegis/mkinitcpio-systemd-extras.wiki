@@ -77,15 +77,15 @@ and thus intercept the traffic between you and your SSH server. The attack will
 go unnoticed since from the client's perspective the server key was as
 expected.
 
-The best you can do is to use an encrypted TinySSH secret server key. The
+The best you can do is to go with an encrypted TinySSH secret server key. The
 second best option is to use a completely separate pair of server keys (not
 derived from the 'regular' server key).
 
 > [!NOTE]
 > The following options and commands assume that you keep your TinySSH server
-> key pair in `/etc/tinssh/sshkeydir`. It is perfectly fine to use some other
-> directory. But when you do so you have to specify this directory with
-> `SD_TINYSSH_KEYDIR` in `mkinitcpio.conf`.
+> key pair for the initramfs image in `/etc/tinyssh/sshkeydir`. It is perfectly
+> fine to use some other directory. But when you do so you have to specify this
+> directory with `SD_TINYSSH_KEYDIR` in `mkinitcpio.conf`.
 
 ## Using an encrypted secret server key
 
@@ -104,9 +104,9 @@ persistent storage.
 
 `sd-tinyssh` expects the encrypted secret server key as `.ed25519.sk.enc` in
 `/etc/tinyssh/sshkeydir`. When this file is present it is copied into the
-initramfs image instead of `.ed25519.sk` and the systemd server unit for
-`tinyssh` is set up in a way that the encrypted secret server key is decrypted
-on-the-fly during startup of each tinyssh service.  (See
+initramfs image instead of `.ed25519.sk`. The systemd server unit for `tinyssh`
+is set up in a way that the encrypted secret server key is decrypted on-the-fly
+during startup of each `tinyssh` service.  (See
 [Credentials](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Credentials)
 in systemd's documentation for details.)
 
@@ -121,25 +121,11 @@ in systemd's documentation for details.)
     The tool needs to report *yes*. Otherwise encrypting and decrypting the
     secret server key will not work.
 
-2.  Get hold of a pair of TinySSH server keys, either by converting your
-    OpenSSH ED25519 key:
+2.  Convert your OpenSSH ED25519 key:
 
     ```
     tinyssh-convert /etc/tinyssh/sshkeydir </etc/ssh/ssh_host_ed25519_key
     ```
-
-    or by creating a distinct key pair:
-
-    ```
-    tinysshd-makekey /etc/tinyssh/sshkeydir
-    ```
-
-    The latter option comes with the complication that your system will present
-    different server keys depending on whether you are connecting to TinySSH
-    during the initramfs phase or to the SSH server in the regular operating
-    environment. (See [Using a separate pair of server
-    keys](#user-content-using-a-separate-pair-of-server-keys) below how to deal
-    with that.)
 
     Leave the resulting public key `ed25519.pk` as it is. You still need it,
     but since it is a public key no encryption is required. In the next steps
@@ -188,10 +174,9 @@ in systemd's documentation for details.)
 
 ## Using a separate pair of server keys
 
-In case you cannot use the above option with an encrypted secret server key,
-the second best option is to use a different server key for your initramfs
-image.  This way at least the server key of your regular operating environment
-cannot leak.
+In case you cannot go with an encrypted secret server key, the second best
+option is to use a different server key for your initramfs image.  This way at
+least the server key of your regular operating environment cannot leak.
 
 Create the separate key pair with:
 

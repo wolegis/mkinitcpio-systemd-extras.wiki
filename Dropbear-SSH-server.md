@@ -83,21 +83,21 @@ your server and thus intercept the traffic between you and your SSH server. The
 attack will go unnoticed since from the client's perspective the server key was
 as expected.
 
-The best you can do is to use encrypted Dropbear server keys. The second best
-option is to use a completely separate set of server keys (not derived from the
-'regular' server keys ).
+The best you can do is to go with encrypted Dropbear server keys. The second
+best option is to use a completely separate set of server keys (not derived
+from the 'regular' server keys ).
 
 > [!NOTE]
 > The following options and commands assume that you keep your Dropbear server
-> keys in `/etc/dropbear`. It is perfectly fine to use some other directory.
-> But when you do so you have to specify this directory with
-> `SD_DROPBEAR_KEYDIR` in `mkinitcpio.conf`.
+> keys for the initramfs image in `/etc/dropbear`. It is perfectly fine to use
+> some other directory.  But when you do so you have to specify this directory
+> with `SD_DROPBEAR_KEYDIR` in `mkinitcpio.conf`.
 
 ## Using encrypted server keys
 
 The basic idea of this option is to store the server keys in encrypted form in
 the initramfs image. systemd will decrypt these keys only when a new SSH
-session is initiated and provide it to the `dropbear` process on an ephemeral
+session is initiated and provide them to the `dropbear` process on an ephemeral
 filesystem. Thus the plaintext server keys will never touch persistent storage.
 
 > [!IMPORTANT]
@@ -110,9 +110,9 @@ filesystem. Thus the plaintext server keys will never touch persistent storage.
 `sd-dropbear` expects the encrypted server keys as
 `dropbear_{keytype}_host_key.enc` in `/etc/dropbear`. When at least one of
 these files is present they are copied into the initramfs image instead of the
-plaintext server key files and the systemd server unit for `dropbear` is set up
-in a way that the encrypted server keys are decrypted on-the-fly during startup
-of each dropbear service.  (See
+plaintext server key files. The systemd server unit for `dropbear` is set up in
+a way that the encrypted server keys are decrypted on-the-fly during startup of
+each `dropbear` service.  (See
 [Credentials](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Credentials)
 in systemd's documentation for details.)
 
@@ -127,26 +127,15 @@ in systemd's documentation for details.)
     The tool needs to report *yes*. Otherwise encrypting and decrypting the
     server keys will not work.
 
-2.  Get hold of some Dropbear server keys, either by converting your
-    OpenSSH server keys:
+2.  Convert your OpenSSH server keys:
 
     ```
     dropbearconvert openssh dropbear \
         /etc/ssh/ssh_host_{keytype}_key /etc/dropbear/dropbear_{keytype}_host_key
     ```
 
-    or by creating a separate set of server
-    keys<sup>[[1]](#user-content-footnote-1)</sup>:
-
-    ```
-    dropbearkey -t {keytype} -f /etc/dropbear/dropbear_{keytype}_host_key
-    ```
-
-    The latter option comes with the complication that your system will present
-    different server keys depending on whether you are connecting to Dropbear
-    during the initramfs phase or to the SSH server in the regular operating
-    environment. (See [Using a separate set of server
-    keys](#using-a-separate-set-of-server-keys) below how to deal with that.)
+    with `{keytype}` being `ed25519`, `rsa` and `ecdsa` (or a subset
+    thereof)<sup>[[1]](#user-content-footnote-1)</sup>.
 
 3.  Encrypt the server keys:
 
@@ -190,16 +179,18 @@ in systemd's documentation for details.)
 
 ## Using a separate set of server keys
 
-In case you cannot use the above option with encrypted server keys, the second
-best option is to use a different set of server keys for your initramfs image.
-This way at least the server keys of your regular operating environment cannot
-leak.
+In case you cannot go with encrypted server keys, the second best option is to
+use a different set of server keys for your initramfs image.  This way at least
+the server keys of your regular operating environment cannot leak.
 
-Create the separate keys with <sup>[[1]](#user-content-footnote-1)</sup>:
+Create the separate keys with:
 
 ```
 dropbearkey -t {keytype} -f /etc/dropbear/dropbear_{keytype}_host_key
 ```
+
+with `{keytype}` being `ed25519`, `rsa` and `ecdsa` (or a subset
+thereof)<sup>[[1]](#user-content-footnote-1)</sup>.
 
 As nearly always in IT the added security comes with a loss in usability.
 Depending on whether you connect to your server during initramfs phase (e.g. to
@@ -252,16 +243,9 @@ There are four configuration variables affecting the behavior of the install
 hook or the Dropbear SSH server. These can be specified somewhere in
 `/etc/mkinitcpio.conf` (or in some file in `/etc/mkinitcpio.conf.d`):
 
-*   **`SD_DROPBEAR_AUTHORIZED_KEYS`**: By default the hook `sd-dropbear` copies
-    `/root/.ssh/authorized_keys` into the initramfs. This file contains all
-    public keys that can be used (in conjunction with the corresponding private
-    keys) to authenticate and login as *root*. There may be cases (see below)
-    where a customized version of this file is required for initramfs.
-
-    By setting the variable `SD_DROPBEAR_AUTHORIZED_KEYS` in
-    `/etc/mkinitcpio.conf` you can specify an alternative version of
-    `authorized_keys` to be copied into the initramfs image and later to be
-    used by Dropbear.
+*   **`SD_DRPBEAR_AUTHORIZED_KEYS`**: Set this configuration variable to
+    specify some other source of the keys file `authorized_keys` used for
+    *root* in the initramfs.
 
     See the [Dropbear man page](https://man.archlinux.org/man/dropbear.8#FILES)
     for possible options regarding `authorized_keys`.
@@ -327,6 +311,6 @@ hook or the Dropbear SSH server. These can be specified somewhere in
 
 ----
 
-<a name="footnote-1">[1]</a> Creating just one type of server key is usually sufficient as long as you 
-know that all clients can deal with this type.
+<a name="footnote-1">[1]</a> Creating just one type of server key is usually
+sufficient as long as you know that all clients can deal with this type.
 
