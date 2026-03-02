@@ -262,7 +262,7 @@ hook or the TinySSH server. These can be specified somewhere in
     A good usage example is to set
 
     ```bash
-    SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query --watch"
+    SD_TINYSSH_COMMAND="systemd-tty-ask-password-agent --query"
     ```
 
     This allows to unlock LUKS encrypted devices - but nothing more.
@@ -290,10 +290,9 @@ hook or the TinySSH server. These can be specified somewhere in
     somewhere in `/etc/mkinitcpio.conf`.
 
     For example the script file specified by `SD_TINYSSH_SCRIPT` may contain
-    `systemd-tty-ask-password-agent --query --watch`. This allows to unlock
-    LUKS encrypted devices (similar to the above example with
-    `SD_TINYSSH_COMMAND`), but with `Ctrl-C` the user can escape to an
-    interactive shell.
+    `systemd-tty-ask-password-agent --query`. This allows to unlock LUKS
+    encrypted devices (similar to the above example with `SD_TINYSSH_COMMAND`),
+    but with `Ctrl-C` the user can escape to an interactive shell.
 
     `SD_TINYSSH_COMMAND` takes precedence over `SD_TINYSSH_SCRIPT`.
 
