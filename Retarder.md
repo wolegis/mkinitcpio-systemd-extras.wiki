@@ -8,14 +8,15 @@ until one of the following two conditions is met:
     active SSH session is detected. (See below for details.)
 
 This way *sd-retarder* allows to access the preliminary Linux system during
-iniramfs phase, while still being able to boot up to the final operating
+iniramfs phase by SSH, while still being able to boot up to the final operating
 environment without user intervention. This can be used to perform all kinds of
 actions that require filesystems not being mounted yet, e.g. backup, restore,
 merging of snapshots, etc.
 
 Use other install hooks like [sd-tinyssh](TinySSH-server),
-[sd-dropbear](Dropbear-SSH-server) and [sd-network](Networking) to be able to
-access the initramfs environment via SSH.
+[sd-dropbear](Dropbear-SSH-server), [sd-openssh](OpenSSH-server) and
+[sd-network](Networking) to be able to access the initramfs environment via
+SSH.
 
 > [!NOTE]
 > *sd-retarder* is NOT required if the purpose of a SSH connection during
@@ -40,9 +41,13 @@ somewhere in `/etc/mkinitcpio.conf`:
     still active.
 
 *   **`SD_RETARD_SSH_SERVICE`**: The name of the SSH service that should be
-    checked for active SSH connections. Either `tinyssh` (default) or
-    `dropbear`. Other values are tolerated, but keep in mind that the retarder
-    checks for SSH services spawned by means of a corresponding socket unit.
-    I.e. each SSH session must be represented by a services of the form
-    `$SD_RETARD_SSH_SERVICE@*.service`. If this sounds like gobbledegook for
-    you, you better stick with `tinyssh` or `dropbear`.
+    checked for active SSH connections. Usually this variable is not required
+    as `sd-retarder` inspects bash array `HOOKS` (defined in
+    `/etc/mkinitcpio.conf`) to determine which SSH service to monitor. These
+    can be `tinyssh`, `dropbear`, `sshd` and `openssh` - the latter being an
+    alias for `sshd`.  Other values are tolerated, but will produce a warning.
+
+    Keep in mind that the retarder checks for SSH services spawned by means of
+    a corresponding socket unit.  I.e. each SSH session must be represented by
+    a services of the form `$SD_RETARD_SSH_SERVICE@*.service`. If this sounds
+    like gobbledegook for you, you better leave `SD_RETARD_SSH_SERVICE` unset.
