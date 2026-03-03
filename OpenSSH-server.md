@@ -255,7 +255,7 @@ hook or the OpenSSH server. These can be specified somewhere in
 
 *   **`SD_OPENSSH_AUTHORIZED_KEYS`**: Set this configuration variable to
     specify some other source of the keys file `authorized_keys` used for
-    *root* in the initramfs (instead of `/root/.ssh/authorized_keys):
+    *root* in the initramfs (instead of `/root/.ssh/authorized_keys`):
 
     See the [sshd man
     page](https://man.archlinux.org/man/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT) for
