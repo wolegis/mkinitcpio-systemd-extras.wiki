@@ -65,7 +65,7 @@ that's around 62KiB for the zstd compressed archive.
 converted on-the-fly from the OpenSSH server key
 `/etc/ssh/ssh_host_ed25519_key`:
 
-> Reusing the host keys from the regular operating environment poses a security risk.
+> Reusing the SSH host keys from the regular operating environment poses a security risk.
 > See https://github.com/wolegis/mkinitcpio-systemd-extras/wiki/TinySSH-server for details.
 
 This warning is issued under the assumption that you use OpenSSH for the

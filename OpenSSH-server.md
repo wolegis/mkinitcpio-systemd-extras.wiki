@@ -59,7 +59,7 @@ that's around 1321KiB for the zstd compressed archive.
 `sd-openssh` produces a warning when plaintext server keys are copied from the
 default location `/etc/ssh` because `SD_OPENSSH_KEYDIR` has not been set:
 
-> Reusing the host keys from the regular operating environment poses a security risk.
+> Reusing the SSH host keys from the regular operating environment poses a security risk.
 > See https://github.com/wolegis/mkinitcpio-systemd-extras/wiki/OpenSSH-server for details.
 
 This warning is issued under the assumption that you also use OpenSSH for the

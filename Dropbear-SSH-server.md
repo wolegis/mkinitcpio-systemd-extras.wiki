@@ -50,7 +50,8 @@ also respected by Dropbear. See the Dropbear
 `authorized_keys` file can be copied into the initramfs image.
 
 Password based login is disabled intentionally, i.e. you have to use a pair of
-private and public keys to authenticate.
+private and public keys to authenticate. Also, for security reasons port
+forwarding is disabled (local and remote).
 
 The hook `sd-dropbear` enlarges the initramfs image by approximately 340KiB,
 that's around 185KiB for the zstd compressed archive.
@@ -71,7 +72,7 @@ that's around 185KiB for the zstd compressed archive.
 `sd-dropbear` produces a warning when the server keys have been converted
 on-the-fly from the corresponding OpenSSH server keys:
 
-> Reusing the host keys from the regular operating environment poses a security risk.
+> Reusing the SSH host keys from the regular operating environment poses a security risk.
 > See https://github.com/wolegis/mkinitcpio-systemd-extras/wiki/Dropbear-SSH-server for details.
 
 This warning is issued under the assumption that you use OpenSSH for the
