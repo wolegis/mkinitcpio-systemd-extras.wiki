@@ -24,9 +24,9 @@ There are two vital prerequisites that must be met:
 
 Like every SSH server also OpenSSH in the initramfs must be able to present a
 server key (aka host key). OpenSSH supports several key algorithms, the
-corresponding key files are `ssh_host_ed25519_key`, `ssh_host_rsa_key` and
-`ssh_host_ecdsa_key`.  These files are copied from `$SD_OPENSSH_KEYDIR`
-(default `/etc/ssh`).
+corresponding key files are `ssh_host_ed25519_key`, `ssh_host_rsa_key`,
+`ssh_host_ecdsa_key` and `ssh_host_mldsa44_ed25519_key`.  These files are
+copied from `$SD_OPENSSH_KEYDIR` (default `/etc/ssh`).
 
 It is highly recommended to provide the server keys in encrypted form (ending
 in `.enc`), created with `systemd-creds`. (See section [Server keys and
